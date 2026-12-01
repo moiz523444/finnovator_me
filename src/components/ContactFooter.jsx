@@ -1,6 +1,9 @@
 import { useState } from 'react'
 import { Button, Wordmark } from './ui.jsx'
 import phone from '../assets/svg/ic-phone.svg'
+import mail from '../assets/svg/ic-mail.svg'
+import locationIcon from '../assets/svg/ic-location.svg'
+import whatsapp from '../assets/svg/ic-whatsapp.svg'
 import chevron from '../assets/svg/ic-chevron.svg'
 import logo from '../assets/svg/logo-footer.svg'
 import rv1 from '../assets/svg/rv-1.svg'
@@ -13,9 +16,16 @@ import instagram from '../assets/svg/so-instagram.svg'
 import youtube from '../assets/svg/so-youtube.svg'
 
 const details = [
-  { label: 'Contact Number', value: '+971 56 445 2061', href: 'tel:+971564452061' },
-  { label: 'Email', value: 'finnovators.me', href: 'https://finnovators.me' },
-  { label: 'location', value: 'Dubai Silicon Oasis DDP Building A1 Dubai, United Arab Emirates' },
+  { icon: phone, label: 'Contact Number', value: '+971 56 445 2061', href: 'tel:+971564452061' },
+  {
+    icon: whatsapp,
+    label: 'WhatsApp',
+    value: '+971 56 445 2061',
+    href: 'https://wa.me/971564452061',
+    external: true,
+  },
+  { icon: mail, label: 'Email', value: 'finnovators.me', href: 'https://finnovators.me', external: true },
+  { icon: locationIcon, label: 'Location', value: 'Dubai Silicon Oasis DDP Building A1 Dubai, United Arab Emirates' },
 ]
 
 const reviews = [
@@ -95,12 +105,16 @@ export default function ContactFooter() {
                 {details.map((d) => (
                   <li key={d.label} className="detail">
                     <span className="circle-icon glass">
-                      <img src={phone} alt="" />
+                      <img src={d.icon} alt="" />
                     </span>
                     <div className="detail__text">
                       <span className="detail__label">{d.label}</span>
                       {d.href ? (
-                        <a className="detail__value" href={d.href}>
+                        <a
+                          className="detail__value"
+                          href={d.href}
+                          {...(d.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                        >
                           {d.value}
                         </a>
                       ) : (

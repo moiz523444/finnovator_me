@@ -4,8 +4,8 @@ import logo from '../assets/svg/logo-nav.svg'
 
 const links = [
   { label: 'Home', id: 'home' },
-  { label: 'About Us', id: 'about' },
   { label: 'Services', id: 'services' },
+  { label: 'About Us', id: 'about' },
   { label: 'Why Choose Us', id: 'why-us' },
   { label: 'Case Studies', id: 'case-studies' },
 ]
