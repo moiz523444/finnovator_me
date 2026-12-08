@@ -1,0 +1,20 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="51.83" height="51.83" viewBox="0 0 51.83 51.83" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="flutter.svg" clip-path="url(#clip0_0_66)">
+<g id="Group">
+<path id="Vector" d="M4.98054 25.996L30.8955 0H46.8495L12.998 33.8515L4.98054 25.996ZM30.8955 51.83H46.8495L33.0416 38.0222L46.8495 23.9309H30.8955L17.0877 37.8602L30.8955 51.83Z" fill="#3FB6D3"/>
+</g>
+<path id="Vector_2" d="M33.0416 38.0222L24.9432 29.9237L17.0877 37.8602L24.9432 45.7967L33.0416 38.0222Z" fill="#27AACD"/>
+<path id="Vector_3" d="M46.8495 51.83L33.0416 38.0222L24.9432 45.7967L30.8955 51.83H46.8495Z" fill="#19599A"/>
+<path id="Vector_4" d="M24.9432 45.7967L37.4148 42.3953L33.0416 38.0222L24.9432 45.7967Z" fill="url(#paint0_linear_0_66)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_66" x1="24.0382" y1="47.1167" x2="35.1573" y2="40.2488" gradientUnits="userSpaceOnUse">
+<stop stop-color="#1B4E94"/>
+<stop offset="0.63" stop-color="#1A5497"/>
+<stop offset="1" stop-color="#195A9B"/>
+</linearGradient>
+<clipPath id="clip0_0_66">
+<rect width="51.83" height="51.83" fill="white"/>
+</clipPath>
+</defs>
+</svg>

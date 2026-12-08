@@ -1,5 +1,6 @@
 // Shared building blocks used across sections
 import { useEffect, useRef } from 'react'
+import { Link } from 'react-router-dom'
 
 /**
  * Looping, muted background video cropped exactly like the Figma image fill.
@@ -54,18 +55,37 @@ export function CropVideo({ src, crop = [1, 0, 1, 0], className = '', children }
   )
 }
 
+/** href starting with "/" is an in-app route (client-side navigation); "#id" scrolls on the current page */
 export function Button({ children, variant = 'solid', href = '#', className = '', ...rest }) {
   const label = typeof children === 'string' ? children : null
+  const body = label ? (
+    <span className="btn__label" data-text={label}>
+      <span>{label}</span>
+    </span>
+  ) : (
+    children
+  )
+  const cls = `btn btn--${variant} ${className}`
+  if (href.startsWith('/'))
+    return (
+      <Link to={href} className={cls} data-magnetic {...rest}>
+        {body}
+      </Link>
+    )
   return (
-    <a href={href} className={`btn btn--${variant} ${className}`} data-magnetic {...rest}>
-      {label ? (
-        <span className="btn__label" data-text={label}>
-          <span>{label}</span>
-        </span>
-      ) : (
-        children
-      )}
+    <a href={href} className={cls} data-magnetic {...rest}>
+      {body}
     </a>
+  )
+}
+
+/** small pill label above section headings ("• OUR IDENTITY") */
+export function Eyebrow({ children, dark = false, className = '' }) {
+  return (
+    <span className={`eyebrow ${dark ? 'eyebrow--dark' : ''} ${className}`}>
+      <i aria-hidden="true" />
+      {children}
+    </span>
   )
 }
 

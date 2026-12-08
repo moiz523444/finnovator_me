@@ -1,35 +1,24 @@
-import { useLayoutEffect } from 'react'
-import Header from './components/Header.jsx'
-import Hero from './components/Hero.jsx'
-import Services from './components/Services.jsx'
-import Audience from './components/Audience.jsx'
-import WhyWeExist from './components/WhyWeExist.jsx'
-import Partners from './components/Partners.jsx'
-import Roadmap from './components/Roadmap.jsx'
-import CaseStudies from './components/CaseStudies.jsx'
-import Insights from './components/Insights.jsx'
-import Faq from './components/Faq.jsx'
-import ContactFooter from './components/ContactFooter.jsx'
-import { initMotion } from './motion.js'
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
+import Layout from './components/Layout.jsx'
+import Home from './pages/Home.jsx'
+import About from './pages/About.jsx'
+import ServicesPage from './pages/ServicesPage.jsx'
+import CaseStudiesPage from './pages/CaseStudiesPage.jsx'
+import ContactPage from './pages/ContactPage.jsx'
 
 export default function App() {
-  useLayoutEffect(() => initMotion(), [])
-
   return (
-    <>
-      <Header />
-      <main className="page">
-        <Hero />
-        <Services />
-        <Audience />
-        <WhyWeExist />
-        <Partners />
-        <Roadmap />
-        <CaseStudies />
-        <Insights />
-        <Faq />
-        <ContactFooter />
-      </main>
-    </>
+    <BrowserRouter>
+      <Routes>
+        <Route element={<Layout />}>
+          <Route index element={<Home />} />
+          <Route path="about" element={<About />} />
+          <Route path="services" element={<ServicesPage />} />
+          <Route path="case-studies" element={<CaseStudiesPage />} />
+          <Route path="contact" element={<ContactPage />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
   )
 }

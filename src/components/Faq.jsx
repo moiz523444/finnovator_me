@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Button } from './ui.jsx'
+import { Button, Eyebrow } from './ui.jsx'
 import plus from '../assets/svg/ic-plus.svg'
 import minus from '../assets/svg/ic-minus.svg'
 import a1 from '../assets/img/avatar-1.webp'
@@ -7,7 +7,7 @@ import a2 from '../assets/img/avatar-2.webp'
 import a3 from '../assets/img/avatar-3.webp'
 
 // Only the first answer exists in the Figma file; the rest are placeholder copy — replace with final content.
-const faqs = [
+const homeFaqs = [
   {
     q: 'What services does Finnovator offer?',
     a: 'Finnovator offers a wide range of digital solutions, including website development, mobile app development, custom software solutions, UI/UX design, business automation, and technology consulting. Our services are designed to help businesses improve efficiency, strengthen their digital presence, and achieve sustainable growth.',
@@ -34,24 +34,26 @@ const faqs = [
   },
 ]
 
-export default function Faq() {
+const homeSub =
+  'Find answers to common questions about our digital solutions, development process, and technology services. Discover how Finnovator helps businesses innovate, grow, and succeed through smart digital experiences.'
+
+/** items: [{ q, a }] — defaults to the home page FAQ; eyebrow adds the small pill above the heading */
+export default function Faq({ items = homeFaqs, sub = homeSub, eyebrow }) {
   const [open, setOpen] = useState(0)
 
   return (
     <section className="section section--gray faq" id="faq">
       <div className="section-head section-head--center faq__head">
+        {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
         <h2 className="h-xl">
           Frequently <span className="c-blue">Asked</span> Questions
         </h2>
-        <p className="text faq__sub">
-          Find answers to common questions about our digital solutions, development process, and technology services.
-          Discover how Finnovator helps businesses innovate, grow, and succeed through smart digital experiences.
-        </p>
+        <p className="text faq__sub">{sub}</p>
       </div>
 
       <div className="faq__row">
         <div className="faq__list">
-          {faqs.map((f, i) => {
+          {items.map((f, i) => {
             const isOpen = open === i
             return (
               <div key={f.q} className={`faq-item ${isOpen ? 'faq-item--open' : ''}`}>

@@ -1,22 +1,28 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { Link, useLocation } from 'react-router-dom'
 import { Button } from './ui.jsx'
+import { scrollToId } from '../scroll.js'
 import logo from '../assets/svg/logo-nav.svg'
 
+// `to` is a route, optionally with a #section on that route
 const links = [
-  { label: 'Home', id: 'home' },
-  { label: 'Services', id: 'services' },
-  { label: 'About Us', id: 'about' },
-  { label: 'Why Choose Us', id: 'why-us' },
-  { label: 'Case Studies', id: 'case-studies' },
+  { key: 'home', label: 'Home', to: '/' },
+  { key: 'about', label: 'About Us', to: '/about' },
+  { key: 'services', label: 'Services', to: '/services' },
+  { key: 'case-studies', label: 'Case Studies', to: '/case-studies' },
 ]
 
+const routeKey = { '/': 'home', '/about': 'about', '/services': 'services', '/case-studies': 'case-studies' }
+
 export default function Header() {
+  const { pathname } = useLocation()
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const [hidden, setHidden] = useState(false)
-  const [active, setActive] = useState('home')
   const linksRef = useRef(null)
   const pillRef = useRef(null)
+
+  const active = routeKey[pathname] || ''
 
   // compact / hide-on-scroll-down / show-on-scroll-up
   useEffect(() => {
@@ -40,28 +46,17 @@ export default function Header() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  // active section tracking
-  useEffect(() => {
-    const sections = links.map((l) => document.getElementById(l.id)).filter(Boolean)
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) setActive(e.target.id)
-        })
-      },
-      { rootMargin: '-45% 0px -50% 0px' },
-    )
-    sections.forEach((s) => io.observe(s))
-    return () => io.disconnect()
-  }, [])
-
   // sliding highlight pill behind the active link
   useLayoutEffect(() => {
     const place = () => {
       const wrap = linksRef.current
       const pill = pillRef.current
       const el = wrap?.querySelector(`[data-id="${active}"]`)
-      if (!wrap || !pill || !el) return
+      if (!wrap || !pill) return
+      if (!el) {
+        pill.style.width = '0px'
+        return
+      }
       pill.style.width = `${el.offsetWidth}px`
       pill.style.transform = `translateX(${el.offsetLeft}px)`
     }
@@ -74,18 +69,13 @@ export default function Header() {
     document.documentElement.classList.toggle('menu-open', open)
   }, [open])
 
-  const go = (e, id) => {
-    e.preventDefault()
+  // same page → smooth scroll; other page → let the router navigate (Layout scrolls to the #hash)
+  const onLink = (e, to) => {
     setOpen(false)
-    const target = document.getElementById(id)
-    if (!target) return
-    if (window.__lenis)
-      window.__lenis.scrollTo(target, {
-        offset: id === 'home' ? 0 : -20,
-        duration: 1.8,
-        easing: (t) => (t < 0.5 ? 16 * t ** 5 : 1 - Math.pow(-2 * t + 2, 5) / 2),
-      })
-    else target.scrollIntoView({ behavior: 'smooth' })
+    const [path, id] = to.split('#')
+    if ((path || '/') !== pathname) return
+    e.preventDefault()
+    scrollToId(id)
   }
 
   return (
@@ -98,27 +88,27 @@ export default function Header() {
           open ? 'nav--open' : ''
         }`}
       >
-        <a href="#home" className="nav__logo" aria-label="Finnovator home" onClick={(e) => go(e, 'home')}>
+        <Link to="/" className="nav__logo" aria-label="Finnovator home" onClick={(e) => onLink(e, '/')}>
           <img src={logo} alt="Finnovator" />
-        </a>
+        </Link>
         <nav className="nav__links" aria-label="Main" ref={linksRef}>
           <span className="nav__pill" ref={pillRef} aria-hidden="true" />
           {links.map((l) => (
-            <a
-              key={l.id}
-              data-id={l.id}
-              href={`#${l.id}`}
-              className={active === l.id ? 'is-active' : ''}
-              aria-current={active === l.id ? 'true' : undefined}
-              onClick={(e) => go(e, l.id)}
+            <Link
+              key={l.key}
+              data-id={l.key}
+              to={l.to}
+              className={active === l.key ? 'is-active' : ''}
+              aria-current={active === l.key ? 'page' : undefined}
+              onClick={(e) => onLink(e, l.to)}
             >
               <span className="nav__link-text" data-text={l.label}>
                 {l.label}
               </span>
-            </a>
+            </Link>
           ))}
         </nav>
-        <Button href="#contact" className="nav__cta" onClick={(e) => go(e, 'contact')}>
+        <Button href="/contact" className="nav__cta" onClick={(e) => onLink(e, '/contact')}>
           Get a quote
         </Button>
         <button

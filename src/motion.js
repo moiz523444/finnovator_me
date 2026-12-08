@@ -6,6 +6,8 @@ import { SplitText } from 'gsap/SplitText'
 import Lenis from 'lenis'
 
 gsap.registerPlugin(ScrollTrigger, SplitText)
+// motion is shared by every page; selectors for sections a page doesn't have are simply skipped
+gsap.config({ nullTargetWarn: false })
 
 const EASE = 'expo.out'
 const q = (sel, root = document) => Array.from(root.querySelectorAll(sel))
@@ -225,6 +227,28 @@ export function initMotion() {
     reveal('.faq-card', { x: 100, scale: 0.94 }, { trigger: '.faq__row', duration: 1.4 })
     reveal('.avatars__a', { scale: 0, rotate: -30 }, { trigger: '.faq-card', stagger: 0.12, delay: 0.4, duration: 1.2 })
 
+    // ---------- Inner pages (About / Services / Case Studies) ----------
+    q('.pg-h2, .impact__title').forEach((h) => splitReveal(h))
+    q('.pg-head').forEach((head) => {
+      reveal(q(':scope > .eyebrow', head), { y: 20, scale: 0.9 }, { trigger: head })
+      reveal(q(':scope > .pg-text, :scope > .btn', head), { y: 30 }, { trigger: head, delay: 0.25 })
+    })
+    q('[data-stagger]').forEach((list) =>
+      reveal(list.children, { y: 90, scale: 0.96 }, { trigger: list, stagger: 0.09, duration: 1.3, start: 'top 88%' }),
+    )
+    q('.pg-media, .global__media').forEach((m) => {
+      const st = { trigger: m, start: 'top 85%', once: true }
+      gsap.from(m, { clipPath: 'inset(12% 12% 12% 12% round 3rem)', duration: 1.6, ease: EASE, clearProps: 'clipPath', scrollTrigger: st })
+      const inner = m.querySelector('img')
+      if (inner) gsap.from(inner, { scale: 1.25, duration: 1.8, ease: EASE, clearProps: 'transform', scrollTrigger: st })
+    })
+    reveal('.identity__text > *, .identity__foot .btn', { y: 40 }, { trigger: '.identity__copy', stagger: 0.1 })
+    reveal('.journey__card', { x: 80 }, { trigger: '.journey__grid', duration: 1.4, delay: 0.15 })
+    reveal('.impact__center', { scale: 0.9, y: 60 }, { trigger: '.impact__grid', duration: 1.4 })
+    reveal('.impact-stat', { y: 80, scale: 0.9 }, { trigger: '.impact__grid', stagger: 0.1, delay: 0.2 })
+    reveal('.global__copy > :not(.pg-h2):not(.eyebrow)', { y: 40 }, { trigger: '.global', stagger: 0.1, delay: 0.2 })
+    reveal('.difference__head > .btn, .team__sub', { y: 30 }, { trigger: '.difference__head, .team__head', delay: 0.3 })
+
     // ---------- Contact / CTA / footer ----------
     reveal('.contact-card', { x: -100 }, { trigger: '.contact__row', duration: 1.4 })
     reveal('.contact-form .field, .contact-form__submit', { y: 40 }, { trigger: '.contact-form', stagger: 0.08 })
@@ -290,6 +314,15 @@ export function initMotion() {
     })
 
     // 3D tilt + lift (GSAP keeps each card's own base rotation from CSS)
+    q('.purpose-card, .diff-card, .impact-stat, .impact__center').forEach((card) => {
+      card.classList.add('spot')
+      on(card, 'pointermove', (e) => {
+        const r = card.getBoundingClientRect()
+        card.style.setProperty('--mx', `${e.clientX - r.left}px`)
+        card.style.setProperty('--my', `${e.clientY - r.top}px`)
+      })
+    })
+
     q('.aud-card, .step-card, .bento-stat').forEach((card) => {
       const strength = card.classList.contains('aud-card') ? 9 : 7
       on(card, 'pointermove', (e) => {

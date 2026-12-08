@@ -46,9 +46,11 @@ const cases = [
   },
 ]
 
-export default function CaseStudies() {
+/** head: optional section heading rendered above the cards (used on the inner pages); className swaps the background, e.g. "cases--blue" */
+export default function CaseStudies({ head = null, id = 'case-studies', className = 'section--gray' }) {
   return (
-    <section className="section section--gray cases" id="case-studies">
+    <section className={`section ${className} cases ${head ? 'cases--with-head' : ''}`} id={id}>
+      {head}
       {cases.map((c) => (
         <article key={c.label} className={`case ${c.reverse ? 'case--reverse' : ''}`}>
           {c.video ? (

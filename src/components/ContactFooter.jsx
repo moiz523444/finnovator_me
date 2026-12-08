@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import { Button, Wordmark } from './ui.jsx'
 import phone from '../assets/svg/ic-phone.svg'
 import mail from '../assets/svg/ic-mail.svg'
@@ -42,13 +43,41 @@ const socials = [
   { icon: youtube, label: 'YouTube', href: '#' },
 ]
 
+// [label, href] — "/..." is an in-app route, "#..." a section on the current page
 const footerCols = [
-  { title: 'Quick Links', links: ['Home', 'About Us', 'Our Services', 'Our Portfolio', 'Blogs & Insights', 'Contact Us'] },
+  {
+    title: 'Quick Links',
+    links: [
+      ['Home', '/'],
+      ['About Us', '/about'],
+      ['Our Services', '/services'],
+      ['Our Portfolio', '/case-studies'],
+      ['Blogs & Insights', '/#insights'],
+      ['Contact Us', '/contact'],
+    ],
+  },
   {
     title: 'Services',
-    links: ['Web Development', 'App Development', 'UI/UX Design', 'Software Solutions', 'Digital Transformation', 'Business Automation'],
+    links: [
+      ['Web Development', '/services'],
+      ['App Development', '/services'],
+      ['UI/UX Design', '/services'],
+      ['Software Solutions', '/services'],
+      ['Digital Transformation', '/services'],
+      ['Business Automation', '/services'],
+    ],
   },
-  { title: 'Info Links', links: ['FAQs', 'Our Process', 'Industries', 'Privacy Policy', 'Terms & Conditions', 'Cookie Policy'] },
+  {
+    title: 'Info Links',
+    links: [
+      ['FAQs', '/#faq'],
+      ['Our Process', '/#process'],
+      ['Industries', '#'],
+      ['Privacy Policy', '#'],
+      ['Terms & Conditions', '#'],
+      ['Cookie Policy', '#'],
+    ],
+  },
 ]
 
 const services = ['Web Development', 'Mobile App Development', 'UI/UX Design', 'Custom Software Solutions', 'Business Automation', 'Digital Transformation', 'Technology Consulting']
@@ -199,10 +228,8 @@ export default function ContactFooter() {
           <div key={c.title} className="footer__col">
             <h4 className="footer__title">{c.title}</h4>
             <ul>
-              {c.links.map((l) => (
-                <li key={l}>
-                  <a href="#">{l}</a>
-                </li>
+              {c.links.map(([label, href]) => (
+                <li key={label}>{href.startsWith('/') ? <Link to={href}>{label}</Link> : <a href={href}>{label}</a>}</li>
               ))}
             </ul>
           </div>
