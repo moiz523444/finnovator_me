@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import PageHero from '../components/PageHero.jsx'
 import CaseStudies from '../components/CaseStudies.jsx'
 import Faq from '../components/Faq.jsx'
@@ -26,6 +27,7 @@ const services = [
   { tag: 'Design', title: 'UI/UX Design', img: 'svc-uiux.png', corner: 'a', text: 'Create meaningful digital experiences through user-centered research, strategic design, and intuitive interfaces. We combine functionality and visual excellence to make digital products engaging, accessible, and easy to use.', chips: ['User Research', 'Interface Design', 'Prototyping', 'Design Systems'] },
   { tag: 'Software', title: 'Custom Software Development', img: 'svc-software.png', corner: 'b', text: 'Develop secure, scalable, and reliable software solutions tailored to your unique business requirements. We build intelligent digital systems that improve productivity, simplify workflows, and support operational growth.', chips: ['Enterprise Software', 'SaaS Development', 'API Development', 'Custom Platforms'] },
   { tag: 'Automation', title: 'Business Automation', img: 'svc-automation.png', corner: 'c', text: 'Simplify complex operations with intelligent automation solutions that reduce repetitive tasks, improve workflow efficiency, and connect business systems for more productive and scalable operations.', chips: ['Workflow Automation', 'System Integration', 'AI Solutions', 'Process Automation'] },
+  { tag: 'Lending', title: 'Lending & Finance Systems', img: 'ind-fintech.png', corner: 'a', text: 'Loan origination, loan management, loan collection and customer apps. Our own product, Aliph, runs the full loan lifecycle.', chips: ['Loan Origination', 'Loan Management', 'Loan Collection', 'Customer Apps'], href: '/aliph', link: 'Explore Aliph' },
 ]
 const corners = { a: ['corner-a.svg', 'corner-mask-a.svg'], b: ['corner-b.svg', 'corner-mask-b.svg'], c: ['corner-c.svg', 'corner-mask-b.svg'] }
 
@@ -45,7 +47,7 @@ const valueCards = [
 ]
 
 const industries = [
-  { img: 'ind-fintech.png', title: 'FinTech & Banking', alt: 'Hand holding a smartphone with a banking app next to a payment card', text: 'Secure and intuitive digital solutions designed to simplify financial experiences, improve accessibility, and support modern financial services.' },
+  { img: 'ind-fintech.png', title: 'FinTech & Banking', alt: 'Hand holding a smartphone with a banking app next to a payment card', text: 'Secure and intuitive digital solutions designed to simplify financial experiences, improve accessibility, and support modern financial services.', aliph: true },
   { img: 'ind-retail.png', title: 'Retail & E-Commerce', alt: 'Shopping bags and a parcel beside a laptop showing an online store', text: 'Scalable digital commerce experiences that improve customer journeys, streamline operations, and support online business growth.' },
   { img: 'ind-health.png', title: 'Healthcare & Wellness', alt: 'Doctor holding a tablet with a health dashboard', text: 'User-friendly digital platforms designed to improve accessibility, simplify workflows, and support better healthcare experiences.' },
   { img: 'ind-education.png', title: 'Education & E-Learning', alt: 'Student with headphones following an online course', text: 'Interactive digital solutions that enhance learning experiences, improve accessibility, and support modern educational environments.' },
@@ -196,10 +198,17 @@ export default function ServicesPage() {
               <div className="svc-item__media">
                 <img src={s(v.img)} alt="" loading="lazy" />
               </div>
-              <a href="#contact" className="svc-item__link">
-                Explore Service
-                <img src={s('arrow.svg')} alt="" />
-              </a>
+              {v.href ? (
+                <Link to={v.href} className="svc-item__link">
+                  {v.link}
+                  <img src={s('arrow.svg')} alt="" />
+                </Link>
+              ) : (
+                <a href="#contact" className="svc-item__link">
+                  Explore Service
+                  <img src={s('arrow.svg')} alt="" />
+                </a>
+              )}
               <span className="svc-item__corner" aria-hidden="true">
                 <img className="svc-item__corner-a" src={s(corners[v.corner][0])} alt="" />
                 <img className="svc-item__corner-b" src={s(corners[v.corner][1])} alt="" />
@@ -311,6 +320,11 @@ export default function ServicesPage() {
               </div>
               <h3 className="ind-card__title">{d.title}</h3>
               <p className="sq-text">{d.text}</p>
+              {d.aliph && (
+                <Link to="/aliph" className="ind-card__aliph">
+                  We also build our own products. Aliph is our loan system for finance companies. →
+                </Link>
+              )}
             </li>
           ))}
         </ul>

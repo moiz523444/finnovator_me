@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import { Button, Eyebrow } from './ui.jsx'
 import plus from '../assets/svg/ic-plus.svg'
 import minus from '../assets/svg/ic-minus.svg'
@@ -11,6 +12,11 @@ const homeFaqs = [
   {
     q: 'What services does Finnovator offer?',
     a: 'Finnovator offers a wide range of digital solutions, including website development, mobile app development, custom software solutions, UI/UX design, business automation, and technology consulting. Our services are designed to help businesses improve efficiency, strengthen their digital presence, and achieve sustainable growth.',
+  },
+  {
+    q: 'Do you have a ready loan management system?',
+    a: 'Yes. Aliph is our own product, with portals for origination, management and collection.',
+    link: { label: 'See Aliph', to: '/aliph' },
   },
   {
     q: 'How can Finnovator help my business grow?',
@@ -70,7 +76,17 @@ export default function Faq({ items = homeFaqs, sub = homeSub, eyebrow }) {
                 </button>
                 <div className="faq-item__a" id={`faq-a-${i}`} role="region">
                   <div>
-                    <p className="text">{f.a}</p>
+                    <p className="text">
+                      {f.a}
+                      {f.link && (
+                        <>
+                          {' '}
+                          <Link className="faq-item__link" to={f.link.to}>
+                            {f.link.label} →
+                          </Link>
+                        </>
+                      )}
+                    </p>
                   </div>
                 </div>
               </div>

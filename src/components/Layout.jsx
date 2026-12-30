@@ -9,6 +9,7 @@ const titles = {
   '/': 'Finnovator | Innovation, Strategy & Technology',
   '/about': 'About Us | Finnovator',
   '/services': 'Our Services | Finnovator',
+  '/aliph': 'Aliph Loan System | Finnovator',
   '/case-studies': 'Case Studies | Finnovator',
   '/contact': 'Contact Us | Finnovator',
 }

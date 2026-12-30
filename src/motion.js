@@ -107,7 +107,7 @@ export function initMotion() {
       .from('.nav__logo, .nav__links a, .nav__cta, .nav__toggle', { y: -30, opacity: 0, stagger: 0.06, duration: 1, clearProps: 'transform,opacity' }, 0.1)
       .from('.hero__bust', { opacity: 0, scale: 1.12, yPercent: 6, duration: 2, ease: 'power3.out', clearProps: 'opacity' }, 0)
       .from('.hero__ring', { opacity: 0, scale: 0.3, rotate: -120, duration: 2, ease: 'power3.out', clearProps: 'opacity' }, 0.5)
-      .from('.hero__text, .hero__actions .btn, .hero__badges', { y: 40, opacity: 0, stagger: 0.09, duration: 1.2, clearProps: 'transform,opacity' }, 0.75)
+      .from('.hero__text, .hero__actions .btn, .hero__aliph', { y: 40, opacity: 0, stagger: 0.09, duration: 1.2, clearProps: 'transform,opacity' }, 0.75)
     q('.hero__title-lg, .hero__title-sm').forEach((el, i) => {
       SplitText.create(el, {
         type: 'lines',

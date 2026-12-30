@@ -1,16 +1,6 @@
 import { Button, CropVideo, Wordmark } from './ui.jsx'
 import bust from '../assets/img/hero-bust.webp'
-import clutch from '../assets/img/badge-clutch.webp'
-import google from '../assets/img/badge-google.webp'
-import goodfirms from '../assets/img/badge-goodfirms.webp'
-import designrush from '../assets/img/badge-designrush.webp'
-
-const badges = [
-  { src: clutch, alt: 'Clutch 4.9/5.0 rating', w: 13.2 },
-  { src: google, alt: 'Google Reviews', w: 13.2 },
-  { src: goodfirms, alt: 'GoodFirms', w: 9.4 },
-  { src: designrush, alt: 'Reviewed on DesignRush', w: 15.3 },
-]
+import AliphCta from './AliphCta.jsx'
 
 export default function Hero() {
   return (
@@ -36,11 +26,7 @@ export default function Hero() {
             </Button>
           </div>
         </div>
-        <div className="hero__badges">
-          {badges.map((b) => (
-            <img key={b.alt} src={b.src} alt={b.alt} style={{ width: `${b.w}rem` }} />
-          ))}
-        </div>
+        <AliphCta className="hero__aliph" />
       </div>
 
       <CropVideo className="hero__ring" src="/videos/light-ring.mp4" crop={[1, 0, 0.7711, 0.12556]} />

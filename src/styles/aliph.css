@@ -1,0 +1,773 @@
+/* ==========================================================================
+   Aliph — hero button, home intro, /aliph page, and the Aliph touches on other pages.
+   Uses the site's own palette (blue #0000ff, navy #000059, gray #f4f4f4, white) and type.
+   Same unit system: 1rem = 10 design px on desktop.
+   ========================================================================== */
+
+/* ---------- Aliph mark ---------- */
+.aliph-mark {
+  position: relative;
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 6.4rem;
+  height: 6.4rem;
+  border-radius: 1.6rem;
+  background: linear-gradient(145deg, #3d3dff 0%, #0000ff 45%, #000059 100%);
+  box-shadow: inset 0 0.1rem 0.2rem rgba(255, 255, 255, 0.5), 0 0.6rem 1.6rem rgba(0, 0, 255, 0.25);
+}
+.aliph-mark svg {
+  width: 60%;
+  height: 60%;
+  fill: #ffffff;
+}
+.aliph-mark--light {
+  background: #ffffff;
+  box-shadow: 0 0.6rem 1.6rem rgba(0, 0, 40, 0.2);
+}
+.aliph-mark--light svg {
+  fill: var(--blue);
+}
+
+/* ==========================================================================
+   Hero button (sits where the review badges were, same white neumorphic card)
+   ========================================================================== */
+.aliph-cta {
+  position: relative;
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 2rem;
+  padding: 1rem;
+  border-radius: 2rem;
+  background: #ffffff;
+  border: 0.1rem solid #ededed;
+  box-shadow: inset -0.3rem -0.3rem 0.7rem #ffffff, inset 0.3rem 0.3rem 0.7rem rgba(136, 150, 163, 0.58);
+  color: var(--black);
+  overflow: hidden;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.5s ease;
+}
+.aliph-cta::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -40%;
+  width: 25%;
+  background: linear-gradient(100deg, rgba(255, 255, 255, 0), rgba(104, 104, 255, 0.18), rgba(255, 255, 255, 0));
+  transform: skewX(-18deg);
+  pointer-events: none;
+}
+.aliph-cta:hover {
+  transform: translateY(-0.3rem);
+  box-shadow: inset -0.3rem -0.3rem 0.7rem #ffffff, inset 0.3rem 0.3rem 0.7rem rgba(136, 150, 163, 0.4),
+    0 1.6rem 4rem rgba(0, 0, 255, 0.18);
+}
+.aliph-cta:hover::after {
+  animation: aliph-shine 0.9s ease;
+}
+@keyframes aliph-shine {
+  to {
+    transform: skewX(-18deg) translateX(650%);
+  }
+}
+.aliph-cta__mark {
+  width: 7rem;
+  height: 7rem;
+}
+.aliph-cta__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding-right: 1.2rem;
+}
+.aliph-cta__top {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+  font-family: var(--f-ui);
+  font-weight: 600;
+  font-size: 1.2rem;
+  line-height: 1;
+  letter-spacing: 0.18rem;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.aliph-cta__top b {
+  padding: 0.4rem 0.7rem;
+  border-radius: 0.5rem;
+  background: var(--blue);
+  color: #ffffff;
+  letter-spacing: 0.12rem;
+}
+.aliph-cta__title {
+  font-family: var(--f-head);
+  font-weight: 600;
+  font-size: 3rem;
+  line-height: 1;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+.aliph-cta__title span {
+  margin-left: 0.6rem;
+  font-weight: 500;
+  font-size: 2rem;
+  color: var(--blue);
+}
+.aliph-cta__sub {
+  font-family: var(--f-satoshi, var(--f-body));
+  font-size: 1.5rem;
+  line-height: 1;
+  letter-spacing: 0;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+.aliph-cta__go {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 5.6rem;
+  height: 5.6rem;
+  margin-right: 0.4rem;
+  border-radius: 50%;
+  background: var(--blue);
+  box-shadow: 0 0 0 0.2rem var(--blue-stroke);
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.aliph-cta__go svg {
+  width: 2.4rem;
+  height: 2.4rem;
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.aliph-cta:hover .aliph-cta__go svg {
+  transform: translateX(0.3rem);
+}
+
+/* /aliph hero: one large "Aliph." line, then the two-line title */
+.hero--aliph .hero__content {
+  width: 94rem;
+}
+
+/* ---------- video: plain, whole, rounded by its box ---------- */
+.al-video {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* ==========================================================================
+   Home: Meet Aliph (after "What We Do", on the same navy)
+   ========================================================================== */
+.al-intro {
+  padding: 0 5rem 10rem;
+  background: var(--blue-2);
+  color: var(--white);
+}
+.al-intro__card {
+  position: relative;
+  overflow: hidden;
+  padding: 6rem;
+  border-radius: 3rem;
+  background: linear-gradient(125deg, #0000ff 0%, #0000b4 45%, #00006e 100%);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 60rem);
+  align-items: center;
+  gap: 8rem;
+}
+.al-intro__copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3rem;
+}
+.al-intro__title {
+  display: flex;
+  align-items: center;
+  gap: 2.4rem;
+  text-box: none;
+}
+.al-intro__mark {
+  width: 8rem;
+  height: 8rem;
+  border-radius: 2rem;
+}
+.al-intro__text {
+  max-width: 60rem;
+  color: rgba(255, 255, 255, 0.85);
+}
+.al-intro__media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 3rem;
+  overflow: hidden;
+  background: #fbeee6;
+}
+
+/* ==========================================================================
+   /aliph page
+   ========================================================================== */
+/* 1. Meet Aliph */
+.al-meet__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 66rem);
+  gap: 3rem;
+}
+.al-meet__panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 4.4rem;
+  padding: 6rem 5rem;
+  border-radius: 3rem;
+  background: var(--white);
+}
+.al-meet__list {
+  width: 100%;
+  max-width: 64rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.al-meet__list li {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  padding: 1.6rem 0;
+  border-bottom: 0.1rem solid rgba(5, 5, 5, 0.08);
+  font-family: var(--f-head);
+  font-weight: 500;
+  font-size: 2.4rem;
+  line-height: 1;
+  letter-spacing: 0;
+}
+.al-meet__list li:first-child {
+  border-top: 0.1rem solid rgba(5, 5, 5, 0.08);
+}
+.al-meet__list .pg-num {
+  color: var(--blue);
+}
+.al-meet__media {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: 3rem;
+  overflow: hidden;
+  background: #fbeee6;
+}
+.al-meet__media--wide {
+  aspect-ratio: 3 / 2;
+  background: var(--blue-2);
+}
+
+/* 2–5. portal rows (Services "solutions" rows, with a portal screen in the blue media box) */
+.al-row__media {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  padding: 5rem;
+}
+.al-screen {
+  position: relative;
+  width: 100%;
+  border-radius: 1.6rem;
+  overflow: hidden;
+  background: var(--white);
+  box-shadow: 0 3rem 6rem rgba(0, 0, 40, 0.45);
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.sol-row:hover .al-screen {
+  transform: translateY(-0.8rem);
+}
+.al-screen__bar {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  height: 3.6rem;
+  padding: 0 1.6rem;
+  background: #f1f2f6;
+  border-bottom: 0.1rem solid #e6e7ee;
+}
+.al-screen__bar i {
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  background: #d3d5e0;
+}
+.al-screen__img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.al-mock {
+  display: grid;
+  grid-template-columns: 19rem minmax(0, 1fr);
+  aspect-ratio: 16 / 10;
+  font-family: var(--f-ui);
+  letter-spacing: 0;
+}
+.al-mock__side {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 2rem 1.2rem;
+  background: var(--blue-2);
+  color: rgba(255, 255, 255, 0.7);
+}
+.al-mock__brand {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.6rem;
+  padding: 0 0.4rem;
+  font-family: var(--f-head);
+  font-weight: 600;
+  font-size: 1.8rem;
+  color: #ffffff;
+}
+.al-mock__brand .aliph-mark {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 0.8rem;
+  box-shadow: none;
+}
+.al-mock__nav {
+  padding: 0.9rem 1.2rem;
+  border-radius: 0.8rem;
+  font-size: 1.2rem;
+  line-height: 1;
+  white-space: nowrap;
+}
+.al-mock__nav.is-active {
+  background: var(--blue);
+  color: #ffffff;
+}
+.al-mock__main {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+  min-width: 0;
+  padding: 2rem;
+  background: var(--gray);
+}
+.al-mock__title {
+  font-family: var(--f-head);
+  font-weight: 600;
+  font-size: 2rem;
+  line-height: 1;
+  color: var(--black);
+}
+.al-mock__tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.2rem;
+}
+.al-mock__tile {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  padding: 1.4rem;
+  border-radius: 1.2rem;
+  background: #ffffff;
+}
+.al-mock__tile span {
+  font-size: 1.1rem;
+  color: var(--text-muted);
+}
+.al-mock__tile b {
+  height: 1.6rem;
+  border-radius: 0.4rem;
+  background: var(--blue-2);
+}
+.al-mock__tile.is-blue {
+  background: var(--blue);
+}
+.al-mock__tile.is-blue span {
+  color: rgba(255, 255, 255, 0.8);
+}
+.al-mock__tile.is-blue b {
+  background: #ffffff;
+}
+.al-mock__table {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  border-radius: 1.2rem;
+  background: #ffffff;
+  overflow: hidden;
+}
+.al-mock__row {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+  padding: 0 1.6rem;
+  border-bottom: 0.1rem solid #eeeeee;
+}
+.al-mock__row:last-child {
+  border-bottom: 0;
+}
+.al-mock__row i {
+  flex: none;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 50%;
+  background: rgba(0, 0, 255, 0.14);
+}
+.al-mock__row b {
+  height: 1rem;
+  border-radius: 0.4rem;
+  background: #e2e3ea;
+}
+.al-mock__row em {
+  margin-left: auto;
+  padding: 0.5rem 1rem;
+  border-radius: 99rem;
+  background: rgba(0, 0, 255, 0.08);
+  font-style: normal;
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--blue);
+  white-space: nowrap;
+}
+.al-mock__row em.is-empty {
+  width: 7rem;
+  height: 2.3rem;
+}
+
+/* 6. mobile app — blue section like "Our Expertise" */
+.al-app {
+  background: #0202ff;
+  color: var(--white);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 62rem);
+  align-items: center;
+  gap: 8rem;
+}
+.al-app .pg-text {
+  color: rgba(255, 255, 255, 0.85);
+}
+.al-app__copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3.6rem;
+}
+.al-app__media {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: 3rem;
+  overflow: hidden;
+  background: #fbeee6;
+  box-shadow: 0 3rem 6rem rgba(0, 0, 60, 0.3);
+}
+
+/* 7. finance types — Case Studies pillar cards, 4 across */
+.al-fin__grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.al-fin__card {
+  min-height: 0;
+  padding: 4.4rem 4rem;
+  gap: 4.4rem;
+}
+.al-fin__card .pillar-card__title {
+  font-size: 3.4rem;
+  line-height: 3.6rem;
+}
+.al-fin__icon {
+  display: grid;
+  place-items: center;
+  width: 9.6rem;
+  height: 9.6rem;
+  border-radius: 2.4rem;
+  background: linear-gradient(145deg, #3d3dff 0%, #0000ff 45%, #000059 100%);
+  box-shadow: inset 0 0.1rem 0.2rem rgba(255, 255, 255, 0.5), 0 1.2rem 3rem rgba(0, 0, 255, 0.25);
+}
+.al-fin__icon svg {
+  width: 4.4rem;
+  height: 4.4rem;
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* 8. end — navy band with the blue texture */
+.al-end {
+  background: var(--blue-2);
+  color: var(--white);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4rem;
+  padding: 12rem 5rem;
+  text-align: center;
+}
+.al-end .tex {
+  opacity: 0.7;
+}
+.al-end .pg-head {
+  position: relative;
+  max-width: 110rem;
+}
+
+/* ==========================================================================
+   Aliph touches on other pages
+   ========================================================================== */
+/* home: 4 audience cards */
+@media (min-width: 1280px) {
+  .audience__cards--4 {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2.4rem;
+    height: auto;
+    padding: 1.4rem 0;
+  }
+  .audience__cards--4 .aud-card {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: auto;
+    height: 72.2rem;
+  }
+  .audience__cards--4 .aud-card:nth-child(1) {
+    transform: rotate(-3deg) translateY(1.4rem);
+  }
+  .audience__cards--4 .aud-card:nth-child(2) {
+    transform: rotate(-1deg);
+  }
+  .audience__cards--4 .aud-card:nth-child(3) {
+    transform: rotate(1deg);
+  }
+  .audience__cards--4 .aud-card:nth-child(4) {
+    transform: rotate(3deg) translateY(1.4rem);
+  }
+  .audience__cards--4 .aud-card__body,
+  .audience__cards--4 .aud-card--left .aud-card__body,
+  .audience__cards--4 .aud-card--right .aud-card__body {
+    left: 3.1rem;
+    right: 3.1rem;
+    top: 9rem;
+    width: auto;
+  }
+  .audience__cards--4 .aud-card__title {
+    font-size: 5rem;
+    line-height: 4.8rem;
+  }
+  .audience__cards--4 .text {
+    font-size: 1.8rem;
+    line-height: 2.4rem;
+  }
+  .audience__cards--4 .aud-card__wordmark {
+    left: auto;
+    right: 3rem;
+    top: 50.4rem;
+    width: 30rem;
+    height: 4.45rem;
+  }
+  .audience__cards--4 .aud-card__btn {
+    top: auto;
+    bottom: 4rem;
+  }
+}
+.aud-card__badge {
+  position: absolute;
+  top: 3rem;
+  right: 3rem;
+  z-index: 1;
+  padding: 0.8rem 1.4rem;
+  border-radius: 0.6rem;
+  background: #ffffff;
+  color: var(--blue);
+  font-family: var(--f-ui);
+  font-weight: 600;
+  font-size: 1.3rem;
+  line-height: 1;
+  letter-spacing: 0.2rem;
+  text-transform: uppercase;
+}
+
+/* case studies: Aliph video shown whole */
+.case--aliph .case__media {
+  background: #fbeee6;
+}
+
+/* home FAQ link */
+.faq-item__link {
+  color: var(--blue);
+  font-weight: 500;
+  white-space: nowrap;
+}
+.faq-item__link:hover {
+  text-decoration: underline;
+}
+
+/* services: card 07 spans the row */
+@media (min-width: 1280px) {
+  .svc-list__grid > .svc-item:nth-child(7) {
+    grid-column: 1 / -1;
+    padding-right: 72rem;
+    min-height: 44rem;
+  }
+  .svc-list__grid > .svc-item:nth-child(7) .svc-item__media {
+    position: absolute;
+    top: 3rem;
+    right: 3rem;
+    bottom: 3rem;
+    width: 66rem;
+    margin: 0;
+    aspect-ratio: auto;
+    border-radius: 1.6rem;
+    overflow: hidden;
+  }
+}
+.svc-list__grid > .svc-item:nth-child(7) .svc-item__media img {
+  left: 0;
+  width: 100%;
+  object-fit: cover;
+  mix-blend-mode: normal;
+  border-radius: 1.6rem;
+}
+.svc-list__grid > .svc-item:nth-child(7) .svc-item__link {
+  color: var(--blue);
+}
+.svc-list__grid > .svc-item:nth-child(7) .svc-item__corner {
+  display: none;
+}
+.ind-card__aliph {
+  display: inline-block;
+  margin-top: 1.6rem;
+  font-family: var(--f-satoshi, var(--f-body));
+  font-size: 1.8rem;
+  line-height: 2.5rem;
+  letter-spacing: 0;
+  color: var(--blue);
+  font-weight: 500;
+}
+.ind-card__aliph:hover {
+  text-decoration: underline;
+}
+.journey__aliph a {
+  color: #ffffff;
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 255, 255, 0.4);
+  text-underline-offset: 0.4rem;
+  transition: text-decoration-color 0.3s ease;
+}
+.journey__aliph a:hover {
+  text-decoration-color: #ffffff;
+}
+
+/* footer: room for the Products column */
+@media (min-width: 1280px) {
+  .footer {
+    gap: 3rem;
+  }
+  .footer__brand {
+    width: 36rem;
+  }
+  .footer__news {
+    width: 36rem;
+  }
+}
+
+/* ==========================================================================
+   Tablet / mobile
+   ========================================================================== */
+@media (max-width: 1279px) {
+  .al-intro {
+    padding: 0 4rem 8rem;
+  }
+  .al-intro__card,
+  .al-meet__row,
+  .al-app {
+    grid-template-columns: 1fr;
+    gap: 5rem;
+  }
+  .al-intro__card {
+    padding: 5rem 4rem;
+  }
+  .al-intro__media,
+  .al-app__media,
+  .al-meet__media {
+    width: 100%;
+    max-width: 64rem;
+    justify-self: center;
+  }
+  .al-row__media {
+    padding: 3.6rem;
+  }
+  .al-fin__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 767px) {
+  .aliph-cta {
+    gap: 1.4rem;
+    max-width: 100%;
+  }
+  .aliph-cta__mark {
+    width: 6rem;
+    height: 6rem;
+  }
+  .aliph-cta__title {
+    font-size: 2.8rem;
+    white-space: normal;
+  }
+  .aliph-cta__title span {
+    display: block;
+    margin: 0.6rem 0 0;
+    font-size: 1.9rem;
+  }
+  .aliph-cta__sub {
+    display: none;
+  }
+  .aliph-cta__go {
+    width: 5rem;
+    height: 5rem;
+  }
+  .al-intro {
+    padding: 0 2.6rem 6.4rem;
+  }
+  .al-intro__card {
+    padding: 4rem 2.6rem;
+  }
+  .al-intro__title {
+    gap: 1.6rem;
+  }
+  .al-intro__mark {
+    width: 6rem;
+    height: 6rem;
+    border-radius: 1.6rem;
+  }
+  .al-meet__panel {
+    padding: 4.4rem 3rem;
+  }
+  .al-row__media {
+    padding: 2rem;
+  }
+  .al-mock {
+    grid-template-columns: 1fr;
+  }
+  .al-mock__side {
+    display: none;
+  }
+  .al-fin__grid {
+    grid-template-columns: 1fr;
+  }
+  .al-end {
+    padding: 8rem 2.6rem;
+  }
+}

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { Button, Wordmark } from './ui.jsx'
 import phone from '../assets/svg/ic-phone.svg'
 import mail from '../assets/svg/ic-mail.svg'
@@ -68,6 +68,10 @@ const footerCols = [
     ],
   },
   {
+    title: 'Products',
+    links: [['Aliph', '/aliph'], ['Aliph demo', '/aliph#contact']],
+  },
+  {
     title: 'Info Links',
     links: [
       ['FAQs', '/#faq'],
@@ -80,7 +84,7 @@ const footerCols = [
   },
 ]
 
-const services = ['Web Development', 'Mobile App Development', 'UI/UX Design', 'Custom Software Solutions', 'Business Automation', 'Digital Transformation', 'Technology Consulting']
+const services = ['Web Development', 'Mobile App Development', 'UI/UX Design', 'Custom Software Solutions', 'Business Automation', 'Digital Transformation', 'Technology Consulting', 'Aliph demo']
 
 function CircleIcon({ src, label, href }) {
   const Tag = href ? 'a' : 'span'
@@ -103,6 +107,8 @@ function Socials() {
 
 export default function ContactFooter() {
   const [sent, setSent] = useState(false)
+  // on the Aliph page every "Request a demo" lands here, so the form starts on "Aliph demo"
+  const { pathname } = useLocation()
 
   const onSubmit = (e) => {
     e.preventDefault()
@@ -185,7 +191,7 @@ export default function ContactFooter() {
             <label className="field">
               <span className="field__label">Service Required</span>
               <span className="field__select">
-                <select className="field__input glass" name="service" defaultValue="">
+                <select className="field__input glass" name="service" defaultValue={pathname === '/aliph' ? 'Aliph demo' : ''}>
                   <option value="" disabled>
                     Select a Service
                   </option>

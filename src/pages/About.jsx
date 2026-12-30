@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import PageHero from '../components/PageHero.jsx'
 import { Button, Eyebrow } from '../components/ui.jsx'
 
@@ -183,6 +184,10 @@ export default function About() {
               <p className="pg-text">
                 Our journey is focused on helping businesses move forward with confidence, turning today&apos;s
                 challenges into tomorrow&apos;s opportunities.
+              </p>
+              <p className="pg-text journey__aliph">
+                We also build our own products.{' '}
+                <Link to="/aliph">Aliph is our loan system for finance companies. →</Link>
               </p>
             </div>
           </div>

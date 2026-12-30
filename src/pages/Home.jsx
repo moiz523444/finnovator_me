@@ -1,5 +1,6 @@
 import Hero from '../components/Hero.jsx'
 import Services from '../components/Services.jsx'
+import AliphIntro from '../components/AliphIntro.jsx'
 import Audience from '../components/Audience.jsx'
 import WhyWeExist from '../components/WhyWeExist.jsx'
 import Partners from '../components/Partners.jsx'
@@ -13,6 +14,7 @@ export default function Home() {
     <>
       <Hero />
       <Services />
+      <AliphIntro />
       <Audience />
       <WhyWeExist />
       <Partners />

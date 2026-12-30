@@ -9,10 +9,11 @@ const links = [
   { key: 'home', label: 'Home', to: '/' },
   { key: 'about', label: 'About Us', to: '/about' },
   { key: 'services', label: 'Services', to: '/services' },
+  { key: 'aliph', label: 'Aliph', to: '/aliph' },
   { key: 'case-studies', label: 'Case Studies', to: '/case-studies' },
 ]
 
-const routeKey = { '/': 'home', '/about': 'about', '/services': 'services', '/case-studies': 'case-studies' }
+const routeKey = { '/': 'home', '/about': 'about', '/services': 'services', '/aliph': 'aliph', '/case-studies': 'case-studies' }
 
 export default function Header() {
   const { pathname } = useLocation()

@@ -20,7 +20,16 @@ const cards = [
     strong: 'Rescue',
     text: 'We help businesses overcome digital challenges by transforming outdated websites, inefficient systems, and underperforming digital experiences into modern, high-performing solutions. Through innovative strategies, user-focused design, and advanced technologies, we restore functionality, improve performance, and unlock new opportunities for long-term business success.',
     cta: 'Need a Fix',
-    mod: 'right',
+    mod: 'center',
+  },
+  {
+    lead: "I'm a",
+    strong: 'Finance Company.',
+    text: 'Run applications, loans and collections in one system, with a portal for each team.',
+    cta: 'Meet Aliph',
+    href: '/aliph',
+    mod: 'right aud-card--aliph',
+    badge: 'Aliph',
   },
 ]
 
@@ -39,9 +48,10 @@ export default function Audience() {
         </p>
       </div>
 
-      <div className="audience__cards">
+      <div className="audience__cards audience__cards--4">
         {cards.map((c) => (
           <article key={c.strong} className={`aud-card aud-card--${c.mod}`}>
+            {c.badge && <span className="aud-card__badge">{c.badge}</span>}
             <div className="aud-card__body">
               <h3 className="aud-card__title">
                 {c.lead}
@@ -51,7 +61,7 @@ export default function Audience() {
               <p className="text">{c.text}</p>
             </div>
             <Wordmark variant="card" className="aud-card__wordmark" />
-            <Button href="#contact" variant="glass" className="aud-card__btn">
+            <Button href={c.href || '#contact'} variant="glass" className="aud-card__btn">
               {c.cta}
             </Button>
           </article>
