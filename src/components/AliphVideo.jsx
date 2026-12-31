@@ -2,6 +2,7 @@
 import { useEffect, useRef } from 'react'
 
 export const ALIPH_VIDEO = '/videos/aliph-app.mp4'
+export const ALIPH_SYSTEM_VIDEO = '/videos/aliph-system.mp4'
 
 export default function AliphVideo({ src = ALIPH_VIDEO, className = '', label = 'Aliph mobile app preview' }) {
   const ref = useRef(null)

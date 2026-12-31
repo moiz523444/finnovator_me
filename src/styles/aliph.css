@@ -162,6 +162,11 @@
   height: 100%;
   object-fit: contain;
 }
+/* the system video's laptop runs off its bottom edge: fade it out into the box */
+.al-video--system {
+  -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 98%);
+  mask-image: linear-gradient(to bottom, #000 72%, transparent 98%);
+}
 
 /* ==========================================================================
    Home: Meet Aliph (after "What We Do", on the same navy)
@@ -178,9 +183,9 @@
   border-radius: 3rem;
   background: linear-gradient(125deg, #0000ff 0%, #0000b4 45%, #00006e 100%);
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 60rem);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 78rem);
   align-items: center;
-  gap: 8rem;
+  gap: 6rem;
 }
 .al-intro__copy {
   display: flex;
@@ -206,10 +211,10 @@
 .al-intro__media {
   position: relative;
   width: 100%;
-  aspect-ratio: 1;
+  aspect-ratio: 3 / 2;
   border-radius: 3rem;
   overflow: hidden;
-  background: #fbeee6;
+  background: #03070d;
 }
 
 /* ==========================================================================
@@ -264,8 +269,9 @@
   background: #fbeee6;
 }
 .al-meet__media--wide {
+  align-self: center;
   aspect-ratio: 3 / 2;
-  background: var(--blue-2);
+  background: #03070d;
 }
 
 /* 2–5. portal rows (Services "solutions" rows, with a portal screen in the blue media box) */
@@ -275,6 +281,24 @@
   display: flex;
   align-items: center;
   padding: 5rem;
+}
+.al-row__media--shot {
+  padding: 0;
+  min-height: 40rem;
+  background: #071a3a;
+}
+@media (max-width: 1279px) {
+  .al-row__media--shot {
+    min-height: 0;
+    aspect-ratio: 3 / 2;
+  }
+}
+.al-row__shot {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 .al-screen {
   position: relative;
@@ -601,7 +625,7 @@
 
 /* case studies: Aliph video shown whole */
 .case--aliph .case__media {
-  background: #fbeee6;
+  background: #03070d;
 }
 
 /* home FAQ link */

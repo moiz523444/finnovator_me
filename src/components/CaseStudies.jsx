@@ -10,7 +10,7 @@ const cases = [
     label: 'Case Study 1 — Aliph',
     title: 'FinTech / Loan Management System + Mobile App',
     text: 'Our own loan system, with a portal for each stage of a loan.',
-    video: '/videos/aliph-app.mp4',
+    video: '/videos/aliph-system.mp4',
     fit: 'contain',
     width: 54.1,
     href: '/aliph',
@@ -64,7 +64,7 @@ export default function CaseStudies({ head = null, id = 'case-studies', classNam
           {c.video ? (
             <div className="case__img case__media" data-cursor="View" style={c.img ? { backgroundImage: `url(${c.img})` } : undefined}>
               {c.fit === 'contain' ? (
-                <AliphVideo src={c.video} />
+                <AliphVideo src={c.video} className="al-video--system" label="Aliph system video" />
               ) : (
                 <CropVideo className="case__video" src={c.video} crop={c.crop} />
               )}

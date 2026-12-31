@@ -23,7 +23,7 @@ export default function AliphCta({ className = '' }) {
           Our own product
         </span>
         <span className="aliph-cta__title">
-          Aliph <span>Loan Management System</span>
+          Aliph
         </span>
         <span className="aliph-cta__sub">Origination · Management · Collection · Mobile App</span>
       </span>

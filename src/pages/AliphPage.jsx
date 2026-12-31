@@ -13,8 +13,13 @@ const texture = img['../assets/img/about/blue-texture.png']
  * SCREENS.*: a screenshot of each portal (a /public path, e.g. '/img/aliph/admin.png').
  * While a screenshot is null, a simple preview of that portal is drawn instead.
  */
-const PRODUCT_VIDEO = null
-const SCREENS = { admin: null, origination: null, management: null, collection: null }
+const PRODUCT_VIDEO = '/videos/aliph-system.mp4'
+const SCREENS = {
+  admin: '/images/aliph/admin.jpg',
+  origination: '/images/aliph/origination.jpg',
+  management: '/images/aliph/management.jpg',
+  collection: '/images/aliph/collection.jpg',
+}
 
 /* ---------- content ---------- */
 const lifecycle = ['System Administration', 'Loan Origination', 'Loan Management', 'Loan Collection', 'Mobile App']
@@ -89,6 +94,7 @@ function Tags({ items, dark = false }) {
 /** a portal screenshot in a window frame, or a simple drawn preview until the screenshot exists */
 function PortalScreen({ p }) {
   const src = SCREENS[p.id]
+  if (src) return <img className="al-row__shot" src={src} alt={`Aliph ${p.tag}`} loading="lazy" />
   return (
     <div className="al-screen">
       <div className="al-screen__bar" aria-hidden="true">
@@ -175,7 +181,7 @@ export default function AliphPage() {
             <Button href="#contact">Request a demo</Button>
           </div>
           <div className={`al-meet__media ${PRODUCT_VIDEO ? 'al-meet__media--wide' : ''}`}>
-            <AliphVideo src={PRODUCT_VIDEO || undefined} label="Aliph product video" />
+            <AliphVideo src={PRODUCT_VIDEO || undefined} className={PRODUCT_VIDEO ? 'al-video--system' : ''} label="Aliph product video" />
           </div>
         </div>
       </section>
@@ -196,8 +202,8 @@ export default function AliphPage() {
         <div className="solutions__rows">
           {portals.map((p) => (
             <article key={p.id} id={p.id} className={`sol-row al-row ${p.reverse ? 'sol-row--reverse' : ''}`}>
-              <div className="sol-row__media al-row__media">
-                <div className="tex" style={{ backgroundImage: `url(${texture})` }} aria-hidden="true" />
+              <div className={`sol-row__media al-row__media ${SCREENS[p.id] ? 'al-row__media--shot' : ''}`}>
+                {!SCREENS[p.id] && <div className="tex" style={{ backgroundImage: `url(${texture})` }} aria-hidden="true" />}
                 <PortalScreen p={p} />
               </div>
               <div className="sol-row__panel">

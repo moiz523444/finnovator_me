@@ -38,7 +38,7 @@ export default function AliphIntro() {
           </div>
         </div>
         <div className="al-intro__media" data-cursor="Aliph">
-          <AliphVideo />
+          <AliphVideo src="/videos/aliph-system.mp4" className="al-video--system" label="Aliph system video" />
         </div>
       </div>
     </section>
